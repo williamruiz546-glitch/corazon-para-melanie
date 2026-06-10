@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Melanie ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(to bottom,#08111f,#0b1522);
+    min-height:100vh;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    position:relative;
+    width:100%;
+    height:100vh;
+}
+
+/* CORAZÓN */
+
+.heart{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:230px;
+    height:230px;
+    background:#ff004f;
+    transform:translate(-50%,-50%) rotate(-45deg);
+    animation:latido 1.2s infinite;
+
+    box-shadow:
+    0 0 20px #ff004f,
+    0 0 50px #ff004f,
+    0 0 90px #ff004f,
+    0 0 140px #ff004f;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:230px;
+    height:230px;
+    background:#ff004f;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-115px;
+    left:0;
+}
+
+.heart::after{
+    left:115px;
+    top:0;
+}
+
+@keyframes latido{
+
+    0%{
+        transform:translate(-50%,-50%) rotate(-45deg) scale(1);
+    }
+
+    50%{
+        transform:translate(-50%,-50%) rotate(-45deg) scale(1.12);
+    }
+
+    100%{
+        transform:translate(-50%,-50%) rotate(-45deg) scale(1);
+    }
+}
+
+/* MENSAJE */
+
+.message{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:10;
+    color:white;
+    width:90%;
+}
+
+.message h1{
+
+    font-size:3rem;
+    margin-bottom:15px;
+
+    text-shadow:
+    0 0 10px #fff,
+    0 0 20px #ff8ec7,
+    0 0 40px #ff8ec7;
+}
+
+.message p{
+
+    font-size:1.3rem;
+    line-height:1.8;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 20px pink;
+}
+
+/* ROSAS */
+
+.rose{
+    position:absolute;
+    font-size:30px;
+    pointer-events:none;
+    animation:caer linear infinite;
+}
+
+@keyframes caer{
+
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* BRILLOS */
+
+.sparkle{
+
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:white;
+
+    box-shadow:
+    0 0 10px white,
+    0 0 20px white;
+
+    animation:brillar 2s infinite;
+}
+
+@keyframes brillar{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.2;
+    }
+
+    100%{
+        opacity:1;
+    }
+}
+
+/* MENSAJE DE CLIC */
+
+.click-message{
+
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+
+    color:white;
+    background:rgba(255,255,255,.1);
+
+    padding:12px 20px;
+
+    border-radius:25px;
+
+    backdrop-filter:blur(5px);
+
+    font-size:15px;
+
+    z-index:999;
+}
+
+/* CELULAR */
+
+@media(max-width:600px){
+
+    .heart,
+    .heart::before,
+    .heart::after{
+
+        width:170px;
+        height:170px;
+    }
+
+    .heart::before{
+        top:-85px;
+    }
+
+    .heart::after{
+        left:85px;
+    }
+
+    .message h1{
+        font-size:2rem;
+    }
+
+    .message p{
+        font-size:1rem;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart"></div>
+
+    <div class="message">
+
+        <h1>MELANIE ❤️</h1>
+
+        <p>
+        TE AMO 💖
+        <br><br>
+
+        MI GUAPITA HERMOSA 🌹
+        <br><br>
+
+        ERES EL MEJOR REGALO
+        DE MI VIDA ✨
+        <br><br>
+
+        JUNTITOS SIEMPRE 💞
+        </p>
+
+    </div>
+
+</div>
+
+<div class="click-message" id="clickMessage">
+🎵 Haz clic en cualquier parte para escuchar la canción
+</div>
+
+<!-- VIDEO OCULTO -->
+
+<video id="song" loop preload="auto" style="display:none;">
+    <source src="cancion.mp4" type="video/mp4">
+</video>
+
+<script>
+
+/* MUSICA */
+
+const song = document.getElementById("song");
+
+function iniciarMusica(){
+
+    song.volume = 0.6;
+
+    song.play()
+    .then(() => {
+
+        const mensaje = document.getElementById("clickMessage");
+
+        if(mensaje){
+            mensaje.style.display = "none";
+        }
+
+    })
+    .catch(error => {
+        console.log("No se pudo reproducir:", error);
+    });
+
+    document.removeEventListener("click", iniciarMusica);
+}
+
+document.addEventListener("click", iniciarMusica);
+
+/* ROSAS */
+
+for(let i=0;i<40;i++){
+
+    let rose=document.createElement("div");
+
+    rose.className="rose";
+
+    rose.innerHTML="🌹";
+
+    rose.style.left=Math.random()*100+"%";
+
+    rose.style.animationDuration=(6+Math.random()*10)+"s";
+
+    rose.style.animationDelay=Math.random()*8+"s";
+
+    document.body.appendChild(rose);
+}
+
+/* BRILLOS */
+
+for(let i=0;i<100;i++){
+
+    let sparkle=document.createElement("div");
+
+    sparkle.className="sparkle";
+
+    sparkle.style.left=Math.random()*100+"%";
+
+    sparkle.style.top=Math.random()*100+"%";
+
+    sparkle.style.animationDelay=Math.random()*3+"s";
+
+    document.body.appendChild(sparkle);
+}
+
+</script>
+
+</body>
+</html>
